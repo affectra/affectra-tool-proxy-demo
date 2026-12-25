@@ -7,7 +7,7 @@
 #   docker compose up -d --no-build tool-proxy notes
 ARG TOOL_PROXY_VERSION=0.7.0
 
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS fetch
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS fetch
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 
 FROM fetch AS dist
@@ -17,7 +17,7 @@ ARG TOOL_PROXY_BASE_URL=https://packages.affectra.eu/releases/tool-proxy
 WORKDIR /
 RUN curl -fsSLO "$TOOL_PROXY_BASE_URL/$TOOL_PROXY_VERSION/affectra-tool-proxy_${TOOL_PROXY_VERSION}_linux_${TARGETARCH}.tar.gz"
 
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 ARG TOOL_PROXY_VERSION
 ARG TARGETARCH
 # From the release's SHA256SUMS. A bump changes TOOL_PROXY_VERSION and both sums.
